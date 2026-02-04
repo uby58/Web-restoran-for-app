@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran Sipariş Sistemi</title>
+    <link rel="stylesheet" href="menu-style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Masa 13 - Menü</h1>
+        
+        <div class="menu-section">
+            <h2>☕ İçecekler</h2>
+            <div class="menu-item">
+                <span>Filtre Kahve</span>
+                <span class="price">25₺</span>
+                <button onclick="addToOrder('Filtre Kahve', 25)">Ekle</button>
+            </div>
+            <div class="menu-item">
+                <span>Çay</span>
+                <span class="price">15₺</span>
+                <button onclick="addToOrder('Çay', 15)">Ekle</button>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2>🧁 Tatlılar</h2>
+            <div class="menu-item">
+                <span>Profiterol</span>
+                <span class="price">45₺</span>
+                <button onclick="addToOrder('Profiterol', 45)">Ekle</button>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <h3>📋 Siparişiniz</h3>
+            <div id="orderList"></div>
+            <div class="total">
+                <strong>Toplam: <span id="totalPrice">0₺</span></strong>
+            </div>
+            <button id="sendOrder" onclick="sendToKitchen()">Mutfağa Gönder</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

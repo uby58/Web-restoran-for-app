@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickOrder - Hızlı Sipariş Sistemi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 20px 80px;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #00f2fe, #2ecc71);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #00f2fe, #2ecc71);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00f2fe;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Image with Gradient Overlay */
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/hero-bg.jpg') center left/cover;
+        }
+
+        .hero-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0) 0%,
+                rgba(0, 0, 0, 0.3) 50%,
+                rgba(0, 0, 0, 0.7) 70%,
+                rgba(0, 0, 0, 0.95) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 80px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        /* Right Side Content */
+        .hero-right {
+            max-width: 550px;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-right h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #00f2fe, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0, 242, 254, 0.3);
+        }
+
+        .hero-right p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 50px;
+            line-height: 1.7;
+        }
+
+        /* QR Section */
+        .qr-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .qr-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #00f2fe, #2ecc71);
+            padding: 20px 45px;
+            border-radius: 50px;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 40px rgba(0, 242, 254, 0.4);
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .qr-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 242, 254, 0.6);
+        }
+
+        .qr-icon {
+            font-size: 32px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .divider span {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+
+        .table-input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .table-input {
+            flex: 1;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .table-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .table-input:focus {
+            outline: none;
+            border-color: #00f2fe;
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .submit-button {
+            padding: 18px 35px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.5);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 120px 80px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%);
+            position: relative;
+        }
+
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 242, 254, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(46, 204, 113, 0.05) 0%, transparent 50%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 70px;
+            background: linear-gradient(135deg, #fff, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            border-radius: 25px;
+            padding: 45px 35px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 242, 254, 0.2);
+        }
+
+        .feature-icon-large {
+            font-size: 64px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.5));
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #00f2fe;
+        }
+
+        .feature-card p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 120px 80px;
+            background: #000;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step::after {
+            content: '→';
+            position: absolute;
+            top: 30px;
+            right: -30px;
+            font-size: 40px;
+            color: rgba(0, 242, 254, 0.3);
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #00f2fe, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+        }
+
+        .step h3 {
+            font-size: 24px;
+            margin-bottom: 18px;
+            color: #fff;
+        }
+
+        .step p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 20px 40px;
+            }
+
+            .navbar.scrolled {
+                padding: 15px 40px;
+            }
+
+            .hero-content {
+                padding: 120px 40px;
+                justify-content: center;
+            }
+
+            .hero-right {
+                max-width: 100%;
+            }
+
+            .hero-right h1 {
+                font-size: 42px;
+            }
+
+            .features-grid,
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .step::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>QuickOrder</span>
+        </div>
+        <div class="nav-links">
+            <a href="#ozellikler">Özellikler</a>
+            <a href="#nasil-calisir">Nasıl Çalışır?</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#iletisim">İletişim</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        
+        <div class="hero-content">
+            <div class="hero-right">
+                <h1>Siparişinizi Saniyeler İçinde Verin</h1>
+                <p>QR kod okutun, sipariş verin, ödeyin. Hiç bu kadar kolay olmamıştı. QuickOrder ile restoran deneyiminizi yeniden keşfedin.</p>
+                
+                <div class="qr-section">
+                    <button class="qr-button" onclick="scanQR()">
+                        <span class="qr-icon">📱</span>
+                        <span>QR Kod Okut</span>
+                    </button>
+                    
+                    <div class="divider">
+                        <span>veya masa numaranızı girin</span>
+                    </div>
+                    
+                    <div class="table-input-wrapper">
+                        <input 
+                            type="number" 
+                            class="table-input" 
+                            id="tableNumber" 
+                            placeholder="Masa numaranızı girin"
+                            min="1"
+                            max="100"
+                        >
+                        <button class="submit-button" onclick="enterTable()">Başla →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="ozellikler">
+        <h2 class="section-title">Neden QuickOrder?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon-large">⚡</div>
+                <h3>Hızlı Sipariş</h3>
+                <p>Garson beklemeden, menüyü inceleyip anında sipariş verin. Zamanınıza değer verin.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-large">💳</div>
+                <h3>Kolay Ödeme</h3>
+                <p>Kredi kartı, banka kartı veya dijital cüzdan ile güvenli ödeme. Hesap beklemeye son.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-large">🔔</div>
+                <h3>Anlık Bildirim</h3>
+                <p>Siparişiniz mutfağa anında iletilir. Gerçek zamanlı sipariş takibi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-large">📝</div>
+                <h3>Özel Notlar</h3>
+                <p>Alerji bilgisi, özel istekler? Notunuzu ekleyin, mutfağa ulaşsın.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-large">🎯</div>
+                <h3>Dokunmatik Menü</h3>
+                <p>Modern, görsel menü. Fotoğraflarla ürünleri inceleyin, seçin.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-large">🔒</div>
+                <h3>Güvenli Sistem</h3>
+                <p>Ödeme bilgileriniz SSL ile korunur. Verileriniz güvende.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="nasil-calisir">
+        <h2 class="section-title">Nasıl Çalışır?</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>QR Kod Okutun</h3>
+                <p>Masanızdaki QR kodu telefonunuzla okutun veya masa numaranızı girin.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Sipariş Verin</h3>
+                <p>Dijital menüden istediğiniz ürünleri seçin, özel notlarınızı ekleyin.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Ödeyin & Çıkın</h3>
+                <p>Yemeğiniz bittikten sonra kolayca ödeme yapın ve keyifle ayrılın.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll efekti için navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        function scanQR() {
+            alert('📱 QR Kod okuyucu açılıyor...\n\n(Demo modunda masa 13\'e yönlendiriliyorsunuz)');
+            setTimeout(() => {
+                window.location.href = 'menu.html?table=13';
+            }, 1000);
+        }
+
+        function enterTable() {
+            const tableNumber = document.getElementById('tableNumber').value;
+            
+            if (!tableNumber || tableNumber < 1) {
+                alert('⚠️ Lütfen geçerli bir masa numarası girin!');
+                return;
+            }
+
+            window.location.href = `menu.html?table=${tableNumber}`;
+        }
+
+        document.getElementById('tableNumber').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                enterTable();
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
